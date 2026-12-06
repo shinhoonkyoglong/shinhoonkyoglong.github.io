@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>신훈교 | Data Analyst · Data Scientist</title>
+<title>신훈교 | Data Analyst, Data Scientist</title>
 <meta name="description" content="데이터를 먼저 의심하고, 고쳐서, 숫자로 증명하는 데이터 분석가 신훈교의 포트폴리오">
-<meta property="og:title" content="신훈교 | Data Analyst · Data Scientist">
+<meta property="og:title" content="신훈교 | Data Analyst, Data Scientist">
 <meta property="og:description" content="데이터를 먼저 의심하고, 고쳐서, 숫자로 증명합니다.">
 <meta property="og:image" content="profile.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -13,6 +13,7 @@
 :root{
   --navy:#14213d; --navy-2:#1f3157; --ink:#1b2433; --muted:#5b6577; --line:#e3e7ee;
   --bg:#f6f8fb; --card:#ffffff; --accent:#2f6fde; --accent-soft:#e8f0fd; --good:#1f8a5b;
+  --gold:#e0a33a; --gold-deep:#a86f0e; --gold-soft:#fcf1dc; --sky:#8fb4f5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -31,16 +32,19 @@ nav ul a:hover{opacity:1}
 
 /* hero */
 .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 25%,rgba(47,111,222,.45),transparent 42%),radial-gradient(circle at 8% 95%,rgba(224,163,58,.22),transparent 38%)}
+.hero .wrap{z-index:1}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:84px}
-.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:#a9c6fa;letter-spacing:.06em;margin-bottom:18px}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:#f3c56e;letter-spacing:.06em;margin-bottom:18px}
 .hero h1{font-size:2.6rem;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:#8fb4f5}
+.hero h1 em{font-style:normal;color:#f3c56e}
 .hero p.lead{font-size:1.08rem;color:#d6deeb;max-width:560px;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:#fff;color:var(--navy)}
+.btn.primary{background:var(--gold);color:var(--navy)}
+.btn.primary:hover{background:#ecb552}
 .btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
 .btn.ghost:hover{background:rgba(255,255,255,.08)}
 .photo{justify-self:center;width:260px;aspect-ratio:413/531;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.12)}
@@ -48,7 +52,7 @@ nav ul a:hover{opacity:1}
 
 /* stats */
 .stats{margin-top:-44px;position:relative;z-index:2}
-.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(20,33,61,.08);overflow:hidden}
+.stats .grid{border-top:4px solid var(--gold);display:grid;grid-template-columns:repeat(2,1fr);background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(20,33,61,.08);overflow:hidden}
 .stat{padding:24px 22px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:none}
 .stat b{display:block;font-size:1.65rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
@@ -57,7 +61,7 @@ nav ul a:hover{opacity:1}
 /* sections */
 section{padding:88px 0 0}
 .sec-head{margin-bottom:30px}
-.sec-head small{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.8rem}
+.sec-head small{color:var(--gold-deep);font-weight:700;letter-spacing:.08em;font-size:.8rem}
 .sec-head h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .sec-head p{color:var(--muted);margin-top:6px}
 
@@ -65,7 +69,11 @@ section{padding:88px 0 0}
 .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 .about-grid .card h3{font-size:1.08rem;margin-bottom:8px}
-.about-grid .card .ico{font-size:1.4rem;margin-bottom:10px;display:block}
+.about-grid .card .ev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink)}
+.about-grid .card .ev b{color:var(--accent)}
+.about-grid .card{border-top:3px solid var(--accent)}
+.about-grid .card:nth-child(2){border-top-color:var(--gold)}
+.about-grid .card:nth-child(3){border-top-color:#2a9d8f}
 .about-grid .card p{color:var(--muted);font-size:.95rem}
 
 /* projects */
@@ -73,7 +81,7 @@ section{padding:88px 0 0}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tag{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .tag.gray{background:#eef1f5;color:var(--muted)}
-.tag.win{background:#e7f6ee;color:var(--good)}
+.tag.win{background:var(--gold-soft);color:var(--gold-deep)}
 .feature h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
 .feature .meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
 .feature ul{list-style:none;margin-bottom:18px}
@@ -89,7 +97,7 @@ section{padding:88px 0 0}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bar .v{font-weight:800;font-size:1.05rem;margin-bottom:6px;color:var(--navy)}
 .bar .b{width:100%;max-width:72px;border-radius:8px 8px 0 0;background:#b7c5dc;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
-.bar.hl .b{background:var(--accent)}
+.bar.hl .b{background:var(--gold)}
 .bar-labels{display:flex;gap:18px;padding:8px 6px 0}
 .bar-labels span{flex:1;text-align:center;font-size:.82rem;color:var(--muted)}
 
@@ -105,20 +113,23 @@ section{padding:88px 0 0}
 .pair{display:flex;gap:4px;align-items:flex-end;height:100%}
 .gb{flex:1;height:0;border-radius:6px 6px 0 0;position:relative;transition:height 1s cubic-bezier(.2,.7,.2,1)}
 .gb i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;color:var(--muted);white-space:nowrap}
-.gb.st{background:#b7c5dc}.gb.cnn{background:#7fa6ea}.gb.cnn.best{background:var(--accent)}
-.gb.best i{color:var(--navy);font-weight:800;font-size:.82rem}
+.gb.st{background:#c3cddd}.gb.cnn{background:#7fa6ea}.gb.cnn.best{background:var(--gold)}
+.gb.best i{color:var(--gold-deep);font-weight:800;font-size:.82rem}
 .grp span{display:none}
 .glabels{display:flex;gap:14px;padding:6px 4px 0}
 .glabels span{flex:1;text-align:center;font-size:.8rem;color:var(--muted)}
 .legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-top:10px}
 .legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.sw.st{background:#b7c5dc}.sw.cnn{background:var(--accent)}
+.sw.st{background:#c3cddd}.sw.cnn{background:#7fa6ea}
 .note{font-size:.8rem;color:var(--muted);margin-top:10px}
 
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
 .kpi b{display:block;font-size:1.35rem;font-weight:800;color:var(--navy)}
+.kpi.key{background:var(--gold-soft);border-color:#f1d9a8}
+.kpi.key b{color:var(--gold-deep)}
 .kpi span{font-size:.85rem;color:var(--muted)}
+.kpi small{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
 
 .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
 .mini{display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
@@ -132,6 +143,7 @@ section{padding:88px 0 0}
 .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tl{position:relative;margin-bottom:18px}
 .tl::before{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.tl:first-child::before{border-color:var(--gold)}
 .tl .card{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:18px 22px}
 .tl .when{color:var(--muted);font-size:.9rem;font-weight:600}
 .tl h3{font-size:1.02rem}
@@ -145,7 +157,7 @@ section{padding:88px 0 0}
 .chip.strong{background:var(--accent-soft);color:var(--accent);font-weight:600}
 
 /* contact */
-.contact{margin-top:96px;background:var(--navy);color:#fff;padding:64px 0}
+.contact{margin-top:96px;background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);border-top:4px solid var(--gold);color:#fff;padding:64px 0}
 .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .contact h2{font-size:1.7rem;font-weight:800;margin-bottom:6px}
 .contact p{color:#c4cfe2}
@@ -160,8 +172,6 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
   .photo{order:-1;width:180px}
   .hero h1{font-size:2rem}
   .stats .grid{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:none}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .about-grid,.mini-grid,.skills{grid-template-columns:1fr}
   .feature{grid-template-columns:1fr;padding:24px}
   .tl .card{grid-template-columns:1fr;gap:4px}
@@ -173,7 +183,7 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">신훈교<span>Data Analyst · Data Scientist</span></a>
+    <a href="#" class="logo">신훈교<span>Data Analyst, Data Scientist</span></a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -187,9 +197,9 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">DATA ANALYST · DATA SCIENTIST</span>
+      <span class="eyebrow">Data Analyst, Data Scientist</span>
       <h1>데이터를 먼저 의심하고,<br>고쳐서, <em>숫자로 증명합니다.</em></h1>
-      <p class="lead">모델을 바꾸기 전에 데이터부터 봅니다. 잘못 기록된 값을 바로잡아 캐글 녹는점 예측 교내 우승을 했고, 지금은 SSAFY에서 공시·재무·주가 데이터로 상장사 부실 징후를 미리 알려 주는 금융 조기경보 서비스의 데이터 파이프라인을 만들고 있습니다.</p>
+      <p class="lead">결과가 이상하면 모델보다 데이터를 먼저 봅니다. 데이터만 고쳐 캐글 녹는점 예측 교내 1위를 했고, 지금은 SSAFY에서 공시, 재무, 주가 데이터로 상장사 부실 징후를 미리 알려 주는 조기경보 서비스를 만들고 있습니다.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">프로젝트 보기</a>
         <a class="btn ghost" href="https://github.com/shinhoonkyoglong" target="_blank" rel="noopener">GitHub</a>
@@ -202,10 +212,8 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
 
 <div class="stats wrap">
   <div class="grid">
-    <div class="stat"><b>4.25 / 4.5</b><span>부산대 데이터사이언스 · 성적최우등 졸업</span></div>
+    <div class="stat"><b>4.25 / 4.5</b><span>부산대 데이터사이언스, 성적최우등 졸업</span></div>
     <div class="stat"><b>1 / 31</b><span>학과 졸업 석차</span></div>
-    <div class="stat"><b>주요 성과</b><span>캐글 녹는점 교내 우승 · SSAFY 일타싸피 · 배틀싸피 우승 · Dual-ECG 최고 F1</span></div>
-    <div class="stat"><b>영어 회화</b><span>OPIc IH · KATUSA · 노르웨이 교환학생</span></div>
   </div>
 </div>
 
@@ -214,33 +222,57 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
 <section id="about">
   <div class="sec-head reveal"><small>ABOUT</small><h2>이렇게 일합니다</h2></div>
   <div class="about-grid">
-    <div class="card reveal"><span class="ico">🔍</span><h3>데이터부터 의심합니다</h3><p>AI프로그래밍 수업의 모든 프로젝트에서 모델보다 데이터를 먼저 다듬었습니다. 불균형 보정, 이상 진폭 클리핑, 오기재 값 교차 검증으로 4개 프로젝트 모두 상위 3위 안에 들었습니다.</p></div>
-    <div class="card reveal"><span class="ico">🩺</span><h3>원인을 끝까지 찾습니다</h3><p>성능이 안 나오면 모델을 키우기 전에 이유부터 찾습니다. 심전도 프로젝트에서는 Grad-CAM으로 기존 모델이 놓치던 구간을 찾아 구조를 다시 설계했습니다.</p></div>
-    <div class="card reveal"><span class="ico">🗣️</span><h3>먼저 다가가 설명합니다</h3><p>회화 경험 없이 들어간 카투사에서 시니어 카투사가 됐고, 3년간 과외와 부산대 학습튜터링으로 가르쳤습니다. 같은 내용도 듣는 사람에 맞춰 바꿔 전달합니다.</p></div>
+    <div class="card reveal"><h3>데이터부터 의심합니다</h3><p>성능이 안 나오면 모델을 키우기 전에 데이터가 맞는지부터 확인합니다.</p><p class="ev">녹는점 예측 모델: 정제만으로 오차 <b>23에서 6.4</b><br>리스크레이더: 데이터만 고쳐 탐지율 <b>81.6%에서 89.5%</b></p></div>
+    <div class="card reveal"><h3>원인을 끝까지 찾습니다</h3><p>결과가 흔들리면 왜 그런지 근거를 찾은 뒤에 구조를 바꿉니다.</p><p class="ev">Dual-ECG: Grad-CAM으로 원인을 찾아 재설계, <b>F1 0.599</b><br>리스크레이더: 놓친 부실 기업을 추적해 수집 규칙 오류 발견</p></div>
+    <div class="card reveal"><h3>처음 보는 분야도 빨리 익힙니다</h3><p>새 분야마다 도메인부터 익히고, 문서보다 실제 데이터로 확인합니다.</p><p class="ev">공시와 재무제표(리스크레이더), 심전도(Dual-ECG), 화학 물질(녹는점 예측) 데이터를 모두 처음 다뤘습니다</p></div>
   </div>
 </section>
 
 <section id="projects">
-  <div class="sec-head reveal"><small>PROJECTS</small><h2>대표 프로젝트</h2><p>결과도 중요하지만, 그 결과에 이르는 과정도 중요하게 생각합니다.</p></div>
+  <div class="sec-head reveal"><small>PROJECTS</small><h2>대표 프로젝트</h2></div>
 
   <article class="feature reveal">
     <div>
-      <div class="tag-row"><span class="tag win">교내 우승</span><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span></div>
-      <h3>캐글 녹는점 예측</h3>
-      <div class="meta">2025.12 · 3인 팀 · AI프로그래밍 수업 · 데이터 정제 담당</div>
+      <div class="tag-row"><span class="tag gray">진행 중</span><span class="tag">Java 21</span><span class="tag">Spring Batch</span><span class="tag">MySQL</span><span class="tag">Tableau</span></div>
+      <h3>리스크레이더, 상장사 부실 조기경보</h3>
+      <div class="meta">2026.11 ~ 진행 중 | 2인 팀 | SSAFY 최종 프로젝트 | 데이터 파이프라인 담당</div>
       <ul>
-        <li>LLM으로 데이터와 메타데이터를 훑어 0.5~5도 단위 오차, 끓는점이 녹는점으로 적힌 값 등 노이즈를 발견</li>
-        <li>더 큰 모델 대신 정제를 택해 SMILES 표준화와 PubChem 교차 검증으로 값을 바로잡음</li>
-        <li>팀원들의 3D GNN, MLP, 트랜스포머 후보와 비교해 최종 모델 선정</li>
+        <li>DART 공시, 재무, 주가로 상장사 249곳의 부실 위험 점수와 근거를 계산하는 배치 파이프라인</li>
+        <li>놓친 부실 기업을 추적해 연결재무제표 수집 규칙의 누락을 찾고, 데이터만 고쳐 탐지율 81.6%에서 89.5%</li>
+        <li>정정 공시 2.5만 건 분석으로 원 공시 연결 기준 변경, 3건 중 1건 누락 해소</li>
+        <li>같은 탐지율 기준으로 규칙을 비교해 오경보율 15.6%에서 10.1%</li>
       </ul>
-      <div class="links"><a href="https://github.com/shinhoonkyoglong/kaggle-melting-point" target="_blank" rel="noopener">GitHub →</a><a href="https://silver-colossus-312.notion.site/32a193956699811dac21db779876587f" target="_blank" rel="noopener">자세히 보기 →</a></div>
+      <div class="links"><a href="https://github.com/shinhoonkyoglong/Risk_radar" target="_blank" rel="noopener">GitHub</a><a href="https://public.tableau.com/app/profile/.18113246/viz/RiskRadarEarlyWarningBacktest/1" target="_blank" rel="noopener">Tableau 대시보드</a><a href="https://silver-colossus-312.notion.site/42a193956699819fba05e73d0242041a" target="_blank" rel="noopener">자세히 보기</a></div>
+    </div>
+    <div class="chart">
+      <h4>백테스트 결과 (부실 기업 38곳, 정상 기업 199곳)</h4>
+      <div class="kpis">
+        <div class="kpi key"><b>89.5%</b><span>데이터 수정 후 탐지율</span><small>수정 전 81.6%</small></div>
+        <div class="kpi"><b>94.7%</b><span>규칙 v2 탐지율</span><small>주의(40점) 기준</small></div>
+        <div class="kpi"><b>10.1%</b><span>같은 탐지율에서 오경보율</span><small>기존 15.6%</small></div>
+        <div class="kpi"><b>255일</b><span>부실 발생 전 평균 경보 시점</span><small>규칙 v2 기준</small></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <div>
+      <div class="tag-row"><span class="tag win">교내 1위</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">LLM 활용</span></div>
+      <h3>캐글 녹는점 예측</h3>
+      <div class="meta">2025.12 | 3인 팀 | AI프로그래밍 수업 | 데이터 정제 전담</div>
+      <ul>
+        <li>같은 물질의 값이 출처마다 다르고, 끓는점이 녹는점으로 적힌 오기재를 발견</li>
+        <li>LLM으로 의심 목록을 뽑고 PubChem 등 화학 DB와 하나씩 대조해 정제</li>
+        <li>정제만으로 오차 23에서 6.4, 팀원 모델로 최종 5.65 교내 1위</li>
+      </ul>
+      <div class="links"><a href="https://github.com/shinhoonkyoglong/kaggle-melting-point" target="_blank" rel="noopener">GitHub</a><a href="https://silver-colossus-312.notion.site/32a193956699811dac21db779876587f" target="_blank" rel="noopener">자세히 보기</a></div>
     </div>
     <div class="chart">
       <h4>예측 오차 (MASE, 낮을수록 좋음)</h4>
       <div class="bars" data-max="23">
         <div class="bar"><div class="v">23</div><div class="b" data-v="23"></div></div>
-        <div class="bar"><div class="v">6.4</div><div class="b" data-v="6.4"></div></div>
-        <div class="bar hl"><div class="v">5.65</div><div class="b" data-v="5.65"></div></div>
+        <div class="bar hl"><div class="v">6.4</div><div class="b" data-v="6.4"></div></div>
+        <div class="bar"><div class="v">5.65</div><div class="b" data-v="5.65"></div></div>
       </div>
       <div class="bar-labels"><span>정제 전</span><span>데이터 정제 후</span><span>최종 모델</span></div>
     </div>
@@ -248,96 +280,73 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
 
   <article class="feature reveal">
     <div>
-      <div class="tag-row"><span class="tag win">새로운 실험 설계</span><span class="tag win">비교 모델 중 최고 F1</span><span class="tag">PyTorch</span><span class="tag">Grad-CAM</span><span class="tag gray">캡스톤 디자인</span></div>
+      <div class="tag-row"><span class="tag win">비교 모델 중 최고 F1</span><span class="tag">PyTorch</span><span class="tag">Grad-CAM</span><span class="tag gray">캡스톤 디자인</span></div>
       <h3>Dual-ECG 환자 호전 예측</h3>
-      <div class="meta">2025.09 – 2025.12 · 2인 팀 · 부산대병원 실제 심전도 데이터</div>
+      <div class="meta">2025.09 ~ 2025.12 | 2인 팀 | 연구실 협업 | 부산대병원 실제 심전도 데이터</div>
       <ul>
-        <li>"심전도를 질병 분류에만 쓰지 않고, 두 시점의 심전도를 비교하면 환자가 나아지고 있는지 알 수 있지 않을까?"라는 호기심에서 시작했습니다.</li>
-        <li>기존에 거의 시도되지 않던 두 심전도 비교 방식으로 환자 호전 여부를 예측하는 실험을 직접 설계</li>
-        <li>Grad-CAM으로 기존 Transformer(ST-MEM)가 두 시점의 같은 구간을 보지 못하는 원인을 찾아 1D-CNN + Attention으로 재설계</li>
+        <li>입원과 퇴원 두 시점의 심전도를 비교해 환자 호전 여부를 예측하는 실험 설계</li>
+        <li>Grad-CAM으로 기존 모델(ST-MEM)이 두 시점에서 다른 리드를 보는 원인 확인</li>
+        <li>1D-CNN과 어텐션으로 재설계해 F1 0.599</li>
       </ul>
-      <div class="links"><a href="https://github.com/shinhoonkyoglong/Dual-ECG-model" target="_blank" rel="noopener">GitHub →</a><a href="https://silver-colossus-312.notion.site/32a193956699817a91b9ca04f2460dda" target="_blank" rel="noopener">자세히 보기 →</a></div>
+      <div class="links"><a href="https://github.com/shinhoonkyoglong/Dual-ECG-model" target="_blank" rel="noopener">GitHub</a><a href="https://silver-colossus-312.notion.site/32a193956699817a91b9ca04f2460dda" target="_blank" rel="noopener">자세히 보기</a></div>
     </div>
     <div class="chart">
-      <h4>결합 방식별 F1 점수 (Linear probe, 높을수록 좋음)</h4>
+      <h4>결합 방식별 F1 점수 (높을수록 좋음)</h4>
       <div class="gbars">
-        <div class="grp"><div class="pair"><div class="gb st" data-v="0.346"><i>0.346</i></div><div class="gb cnn" data-v="0.383"><i>0.383</i></div></div><span>Diff</span></div>
-        <div class="grp"><div class="pair"><div class="gb st" data-v="0.565"><i>0.565</i></div><div class="gb cnn" data-v="0.454"><i>0.454</i></div></div><span>Sum</span></div>
-        <div class="grp"><div class="pair"><div class="gb st" data-v="0.539"><i>0.539</i></div><div class="gb cnn" data-v="0.527"><i>0.527</i></div></div><span>Concat</span></div>
-        <div class="grp"><div class="pair"><div class="gb st" data-v="0.109"><i>0.109</i></div><div class="gb cnn best" data-v="0.599"><i>0.599</i></div></div><span>Attention</span></div>
+        <div class="grp"><div class="pair"><div class="gb st" data-v="0.346"><i>0.346</i></div><div class="gb cnn" data-v="0.383"><i>0.383</i></div></div></div>
+        <div class="grp"><div class="pair"><div class="gb st" data-v="0.565"><i>0.565</i></div><div class="gb cnn" data-v="0.454"><i>0.454</i></div></div></div>
+        <div class="grp"><div class="pair"><div class="gb st" data-v="0.539"><i>0.539</i></div><div class="gb cnn" data-v="0.527"><i>0.527</i></div></div></div>
+        <div class="grp"><div class="pair"><div class="gb st" data-v="0.109"><i>0.109</i></div><div class="gb cnn best" data-v="0.599"><i>0.599</i></div></div></div>
       </div>
-      <div class="glabels"><span>Diff</span><span>Sum</span><span>Concat</span><span>Attention</span></div>
+      <div class="glabels"><span>차이</span><span>합</span><span>연결</span><span>어텐션</span></div>
       <div class="legend"><span><b class="sw st"></b>기존 ST-MEM</span><span><b class="sw cnn"></b>1D-CNN (제안)</span></div>
-      <p class="note">기존 모델은 결합 방식에 따라 0.109~0.565로 크게 흔들렸습니다(평균 0.390). 제안 모델의 Attention 결합은 0.599로, 가장 좋은 기존 결과(0.565)보다도 높았습니다.</p>
-    </div>
-  </article>
-
-  <article class="feature reveal">
-    <div>
-      <div class="tag-row"><span class="tag gray">진행 중</span><span class="tag">Java 21</span><span class="tag">Spring Batch</span><span class="tag">MySQL</span><span class="tag">Flyway</span><span class="tag">Docker</span></div>
-      <h3>리스크레이더 · 상장사 부실 조기경보</h3>
-      <div class="meta">2026.11 – · 2인 팀 · SSAFY 최종 프로젝트 · 데이터 파이프라인 담당</div>
-      <ul>
-        <li>DART 공시·재무·주가를 매일 수집해 기업별 리스크 점수와 근거를 만드는 배치 파이프라인</li>
-        <li>정정 공시 2.5만 건을 분석해 원 공시 연결 기준을 90일에서 365일로 변경, 정정 3건 중 1건이 누락되던 문제 해결</li>
-        <li>외부 데이터 이상이 잘못된 경보로 이어지지 않도록 품질 게이트 설계</li>
-      </ul>
-      <div class="links"><a href="https://github.com/shinhoonkyoglong/Risk_radar" target="_blank" rel="noopener">GitHub →</a><a href="https://silver-colossus-312.notion.site/42a193956699819fba05e73d0242041a" target="_blank" rel="noopener">자세히 보기 →</a></div>
-    </div>
-    <div class="chart">
-      <h4>지금까지의 숫자</h4>
-      <div class="kpis">
-        <div class="kpi"><b>2.5만 건</b><span>분석한 정정 공시</span></div>
-        <div class="kpi"><b>90 → 365일</b><span>원 공시 연결 기준</span></div>
-        <div class="kpi"><b>18 → 0</b><span>수집 배치 실패</span></div>
-        <div class="kpi"><b>250개사</b><span>매일 수집하는 상장사</span></div>
-      </div>
+      <p class="note">기존 모델은 결합 방식에 따라 0.109에서 0.565까지 흔들렸습니다.</p>
     </div>
   </article>
 
   <div class="mini-grid">
+    <a class="card mini reveal" href="https://silver-colossus-312.notion.site/42a193956699812e88dde807b946cbaa" target="_blank" rel="noopener">
+      <div class="tag-row"><span class="tag">LangGraph</span><span class="tag">RAG</span></div>
+      <h3>Dividend Lab</h3>
+      <div class="meta">2026.10 | 개인 | SSAFY AI 코어 프로젝트</div>
+      <p>배당 ETF 질문에 근거 문서를 붙여 답하는 RAG 서비스. 근거에 없는 내용은 답하지 않도록 설계.</p>
+      <span class="links"><span style="color:var(--accent)">자세히 보기</span></span>
+    </a>
     <a class="card mini reveal" href="https://github.com/shinhoonkyoglong/PaperMentor" target="_blank" rel="noopener">
       <div class="tag-row"><span class="tag">Claude API</span><span class="tag">PubMed</span></div>
       <h3>PaperMentor</h3>
-      <div class="meta">2026.05 – 2026.07 · 5인 팀 · 부산대 RISE 지원</div>
-      <p>의대 저학년을 위한 AI 의학 논문 학습 플랫폼. LLM 개발(프롬프트 설계, PubMed 연동)을 맡았습니다.</p>
-      <span class="links"><span style="color:var(--accent)">GitHub →</span></span>
-    </a>
-    <a class="card mini reveal" href="https://silver-colossus-312.notion.site/42a193956699812e88dde807b946cbaa" target="_blank" rel="noopener">
-      <div class="tag-row"><span class="tag">LangChain</span><span class="tag">RAG</span></div>
-      <h3>Dividend Lab</h3>
-      <div class="meta">2026.10 · 개인 · SSAFY AI 코어 프로젝트</div>
-      <p>배당 ETF 도메인 RAG 지식 서비스. RAG 파이프라인 전체를 혼자 설계하고 구현했습니다.</p>
-      <span class="links"><span style="color:var(--accent)">자세히 보기 →</span></span>
+      <div class="meta">2026.05 ~ 2026.07 | 5인 팀 | 부산대 RISE 지원</div>
+      <p>의대 저학년을 위한 AI 논문 학습 플랫폼. LLM 기능(PubMed 연동, 구조화 요약, 배경지식 카드) 담당.</p>
+      <span class="links"><span style="color:var(--accent)">GitHub</span></span>
     </a>
     <a class="card mini reveal" href="https://silver-colossus-312.notion.site/42a19395669981b4b288fd15dbec4e05" target="_blank" rel="noopener">
-      <div class="tag-row"><span class="tag win">우승</span><span class="tag">Java</span></div>
-      <h3>일타싸피 · 배틀싸피</h3>
-      <div class="meta">2026 · SSAFY 알고리즘 이벤트</div>
-      <p>당구 AI(경로 장애물 감지, 1쿠션 뱅크샷)와 탱크 AI(역할 분담 팀 전략)로 두 대회 모두 우승.</p>
-      <span class="links"><span style="color:var(--accent)">자세히 보기 →</span></span>
+      <div class="tag-row"><span class="tag win">2개 대회 모두 1위</span><span class="tag">Java</span></div>
+      <h3>일타싸피, 배틀싸피</h3>
+      <div class="meta">2026 | SSAFY 알고리즘 게이미피케이션 이벤트</div>
+      <p>당구 AI(팀장)와 탱크 AI(보급형 봇 담당)로 SSAFY 게이미피케이션 이벤트 2개 모두 1위.</p>
+      <span class="links"><span style="color:var(--accent)">자세히 보기</span></span>
     </a>
   </div>
 </section>
 
 <section id="experience">
-  <div class="sec-head reveal"><small>EXPERIENCE</small><h2>학력 · 경험</h2></div>
+  <div class="sec-head reveal"><small>EXPERIENCE</small><h2>학력, 경험</h2></div>
   <div class="timeline">
-    <div class="tl reveal"><div class="card"><div class="when">2026.07 – 2027.06</div><div><h3>SSAFY 16기 (삼성 청년 SW·AI 아카데미)</h3><p>SW 역량평가 A등급 · AI 역량평가 Level 2</p></div></div></div>
-    <div class="tl reveal"><div class="card"><div class="when">2021.03 – 2026.08</div><div><h3>부산대학교 데이터사이언스전공 졸업</h3><p>평점 4.25/4.5 · 학과 석차 1/31 · 성적최우등 졸업 · 데이터베이스, 확률및통계, 회귀분석과 통계학습, AI프로그래밍 A+</p></div></div></div>
-    <div class="tl reveal"><div class="card"><div class="when">2024.09 – 2025.12</div><div><h3>부산대 학습튜터링 튜터</h3><p>유기화학, 프로그래밍 과목을 후배들에게 가르침</p></div></div></div>
-    <div class="tl reveal"><div class="card"><div class="when">2025.01 – 2025.06</div><div><h3>노르웨이 Inland Norway University 교환학생</h3><p>현지 친구들, 여러 나라에서 온 교환학생들과 어울리며 서로의 문화를 나눴습니다. 베르겐 · 올레순 · 오슬로부터 체코, 폴란드, 발트 3국까지 직접 다니며 다른 방식으로 사는 사람들을 만났고, 시야가 넓어지면서 삶을 바라보는 관점이 달라졌습니다.</p></div></div></div>
-    <div class="tl reveal"><div class="card"><div class="when">2022.09 – 2024.03</div><div><h3>KATUSA · 시니어 카투사</h3><p>회화 경험 없이 토익 커트라인 점수(780점)로 겨우 들어가, 먼저 다가가며 실전 영어를 익혔고, 직전 시니어 카투사의 추천으로 시니어 카투사가 됐습니다. 다른 문화의 사람들과 어울리는 일이 즐겁다는 걸 알게 됐고, 더 넓은 세상에서 직접 살아 보고 싶어 교환학생을 결심했습니다.</p></div></div></div>
-    <div class="tl reveal"><div class="card"><div class="when">2021.03 – 2024.06</div><div><h3>영어 · 수학 과외</h3><p>학생 약 5명 지도 · 영어 7등급 → 3등급 · 검정고시생 고려대 합격</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2026.07 ~ 2027.06</div><div><h3>SSAFY 16기 (삼성 청년 SW/AI 아카데미)</h3><p>SW 역량평가 A등급, AI 역량평가 Level 2</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2021.03 ~ 2026.08</div><div><h3>부산대학교 데이터사이언스전공 졸업</h3><p>평점 4.25/4.5, 학과 석차 1/31, 성적최우등 졸업</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2025.01 ~ 2025.06</div><div><h3>노르웨이 Inland Norway University 교환학생</h3><p>Big Data Analytics(PySpark), Forecasting Models(R) 수강</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2024.09 ~ 2025.12</div><div><h3>부산대 학습튜터링 튜터</h3><p>유기화학(동급생 대상), 프로그래밍 원리 및 이해(1학년 대상)</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2022.09 ~ 2024.03</div><div><h3>KATUSA, 시니어 카투사</h3><p>직전 시니어 카투사의 추천으로 선발, 지원대장 회의 통역</p></div></div></div>
+    <div class="tl reveal"><div class="card"><div class="when">2021.03 ~ 2024.06</div><div><h3>영어, 수학 과외</h3><p>학생 약 5명 지도, 영어 7등급에서 3등급, 검정고시생 고려대 합격</p></div></div></div>
   </div>
 </section>
 
 <section id="skills">
   <div class="sec-head reveal"><small>SKILLS</small><h2>기술</h2></div>
   <div class="skills">
-    <div class="card reveal"><h3>Data · ML</h3><div class="chips"><span class="chip strong">Python</span><span class="chip strong">SQL (MySQL)</span><span class="chip strong">PyTorch</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">Grad-CAM</span></div></div>
+    <div class="card reveal"><h3>Data, ML</h3><div class="chips"><span class="chip strong">Python</span><span class="chip strong">SQL (MySQL)</span><span class="chip strong">PyTorch</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">Tableau</span><span class="chip">R</span><span class="chip">PySpark</span></div></div>
     <div class="card reveal"><h3>LLM</h3><div class="chips"><span class="chip strong">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">Claude API</span><span class="chip">Streamlit</span></div></div>
-    <div class="card reveal"><h3>Backend · Infra</h3><div class="chips"><span class="chip strong">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Batch</span><span class="chip">Flyway</span><span class="chip">Docker</span><span class="chip">Git</span></div></div>
+    <div class="card reveal"><h3>Backend, Infra</h3><div class="chips"><span class="chip strong">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Batch</span><span class="chip">Flyway</span><span class="chip">Docker</span><span class="chip">Git</span></div></div>
   </div>
 </section>
 
@@ -347,7 +356,7 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
   <div class="wrap">
     <div>
       <h2>함께 일하고 싶습니다</h2>
-      <p>궁금한 점이 있으면 편하게 연락 주세요. 프로젝트를 더 자세히 보고 싶으시면 노션에서 확인하실 수 있습니다.</p>
+      <p>프로젝트의 자세한 과정은 노션에서 보실 수 있습니다.</p>
     </div>
     <div class="btns">
       <a class="btn primary" href="mailto:gyo7678@naver.com">gyo7678@naver.com</a>
@@ -356,7 +365,7 @@ footer{background:var(--navy);color:#7f8ca6;font-size:.82rem;text-align:center;p
     </div>
   </div>
 </div>
-<footer>© 2026 신훈교 · Built with HTML/CSS/JS, hosted on GitHub Pages</footer>
+<footer>© 2026 신훈교</footer>
 
 <script>
 (function(){
